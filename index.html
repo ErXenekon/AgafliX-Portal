@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgafliX Portal — Agalar için, Agalar tarafından</title>
+  <meta name="description" content="AgafliX Portal — Agalar oluşumunun resmi video prodüksiyon, yapım takip ve etkinlik portalı." />
+  <meta name="theme-color" content="#FFD426" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<header id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" data-nav="page-home" title="AgafliX Portal Ana Sayfa">
+      <img src="assets/logo.png" alt="AgafliX Portal" />
+      <span class="nav-brand-text">PORTAL</span>
+    </div>
+
+    <nav class="nav-links" aria-label="Ana menü">
+      <button class="nav-btn active" data-page="page-home">Ana Sayfa</button>
+      <button class="nav-btn" data-page="page-videos">Videolar</button>
+      <button class="nav-btn" data-page="page-tracker">Yapım Süreci</button>
+      <button class="nav-btn" data-page="page-calendar">Takvim</button>
+      <button class="nav-btn" data-page="page-games">Oyunlar</button>
+    </nav>
+
+    <a href="https://youtube.com/@agaflixofficial?si=Fx8QFT3eelIj5G4z" target="_blank" rel="noopener" class="nav-yt">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/>
+      </svg>
+      <span>YouTube</span>
+    </a>
+  </div>
+</header>
+
+<!-- ==================== GLOBAL MODAL / POPUP ==================== -->
+<div class="popup-overlay" id="popup-overlay"></div>
+<div class="event-popup" id="event-popup" role="dialog" aria-modal="true"></div>
+
+<!-- ========================================================
+     ANA SAYFA
+     ======================================================== -->
+<main class="page active" id="page-home">
+
+  <!-- HERO BANNER -->
+  <section class="hero-section">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/kanal-banner.png" alt="" />
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-main">
+        <div class="hero-pill">
+          <span class="dot-live"></span>
+          AGAFLİX PORTAL · RESMİ PRODÜKSİYON MERKEZİ
+        </div>
+        <img src="assets/logo.png" alt="AgafliX Portal" class="hero-logo" />
+        <p class="hero-desc">
+          <strong>Agalar için, Agalar tarafından.</strong> Oyun Özeti ve Video Derlemesi serileriyle
+          ekibin en epik, en kaotik ve en unutulmaz anları tek portalda.
+        </p>
+        <div class="hero-actions">
+          <a href="https://youtube.com/@agaflixofficial?si=Fx8QFT3eelIj5G4z" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/>
+            </svg>
+            Kanala Git
+          </a>
+          <button class="btn btn-secondary" data-nav="page-videos">Videoları Gör</button>
+          <button class="btn btn-secondary" data-nav="page-calendar">Etkinlik Takvimi</button>
+        </div>
+      </div>
+
+      <div class="hero-stats-grid">
+        <div class="hero-stat-box">
+          <span class="hero-stat-label">YAYINLANAN VİDEO</span>
+          <span class="hero-stat-val accent" id="stat-videos">0</span>
+        </div>
+        <div class="hero-stat-box">
+          <span class="hero-stat-label">İÇERİK SERİSİ</span>
+          <span class="hero-stat-val" id="stat-series">0</span>
+        </div>
+        <div class="hero-stat-box">
+          <span class="hero-stat-label">AKTİF OYUN</span>
+          <span class="hero-stat-val" id="stat-games">0</span>
+        </div>
+        <div class="hero-stat-box">
+          <span class="hero-stat-label">YAPIM AŞAMASINDA</span>
+          <span class="hero-stat-val accent" id="stat-inprod">0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GELİŞTİRME AŞAMASINDAKİ VİDEO (STÜDYO GÖRÜNÜMÜ) -->
+  <section class="section container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Yapım Aşamasındaki Video</h2>
+        <p class="section-subtitle">Aktif prodüksiyonun anlık ilerleyişini ve aşamalarını takip et</p>
+      </div>
+      <div class="prod-selector" id="home-prod-selector"></div>
+    </div>
+
+    <div id="home-production-studio"></div>
+  </section>
+
+  <!-- SON VİDEOLAR -->
+  <section class="section container" style="padding-top: 1rem;">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Son Videolar</h2>
+        <p class="section-subtitle">Oyun Özeti ve Video Derlemesi serilerinden son yayınlar</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" data-nav="page-videos">Tümünü Gör →</button>
+    </div>
+
+    <div id="home-videos-grid" class="videos-grid"></div>
+  </section>
+
+  <!-- SERİLER -->
+  <section class="section container" style="padding-top: 1rem;">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Seriler</h2>
+        <p class="section-subtitle">AgafliX Portal'ın üç ana içerik formatı</p>
+      </div>
+    </div>
+
+    <div class="series-showcase-grid">
+      <div class="series-showcase-card" data-nav="page-videos" data-filter="Oyun Özeti">
+        <div class="series-card-thumb">
+          <img src="assets/forest-cover.png" alt="Oyun Özeti" />
+          <div class="series-card-overlay"></div>
+          <span class="series-tag">SERİ 01</span>
+        </div>
+        <div class="series-card-body">
+          <h3>Oyun Özeti</h3>
+          <p>Bir oyunun baştan sona tüm hikayesini, kaosunu ve unutulmaz anlarını tek videoda özetliyoruz.</p>
+          <span class="series-link">Videoları İncele →</span>
+        </div>
+      </div>
+
+      <div class="series-showcase-card" data-nav="page-videos" data-filter="Video Derlemesi">
+        <div class="series-card-thumb">
+          <img src="assets/derleme-7.png" alt="Video Derlemesi" />
+          <div class="series-card-overlay"></div>
+          <span class="series-tag">SERİ 02</span>
+        </div>
+        <div class="series-card-body">
+          <h3>Video Derlemesi</h3>
+          <p>Agaların en komik, en epik ve en beklenmedik anları derleme bölümlerinde buluşuyor.</p>
+          <span class="series-link">Videoları İncele →</span>
+        </div>
+      </div>
+
+      <div class="series-showcase-card" data-nav="page-videos" data-filter="AgafliX Shorts">
+        <div class="series-card-thumb">
+          <img src="assets/shorts-1.jpg" alt="AgafliX Shorts" />
+          <div class="series-card-overlay"></div>
+          <span class="series-tag">SERİ 03</span>
+        </div>
+        <div class="series-card-body">
+          <h3>AgafliX Shorts</h3>
+          <p>Hızlı tempolu, kısa ve vurucu anlardan oluşan AgafliX Shorts derleme serisi.</p>
+          <span class="series-link">Videoları İncele →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="AgafliX" class="footer-logo" />
+      <p class="footer-text">© 2026 <span>AgafliX Portal</span> — Agalar oluşumu için üretilmiştir.</p>
+    </div>
+  </footer>
+</main>
+
+<!-- ========================================================
+     VİDEOLAR SAYFASI
+     ======================================================== -->
+<main class="page" id="page-videos">
+  <section class="section container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Videolar</h1>
+        <p class="section-subtitle">Tüm AgafliX yayınları ve YouTube bağlantıları</p>
+      </div>
+    </div>
+
+    <div id="series-tabs" class="filter-tabs"></div>
+    <div id="videos-grid" class="videos-grid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="AgafliX" class="footer-logo" />
+      <p class="footer-text">© 2026 <span>AgafliX</span></p>
+    </div>
+  </footer>
+</main>
+
+<!-- ========================================================
+     YAPIM SÜRECİ SAYFASI
+     ======================================================== -->
+<main class="page" id="page-tracker">
+  <section class="section container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Yapım Süreci</h1>
+        <p class="section-subtitle">Geliştirme ve montaj aşamasındaki tüm AgafliX projeleri</p>
+      </div>
+      <div class="prod-selector" id="tracker-prod-selector"></div>
+    </div>
+
+    <div id="tracker-studio"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="AgafliX" class="footer-logo" />
+      <p class="footer-text">© 2026 <span>AgafliX</span></p>
+    </div>
+  </footer>
+</main>
+
+<!-- ========================================================
+     TAKVİM SAYFASI
+     ======================================================== -->
+<main class="page" id="page-calendar">
+  <section class="section container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Takvim &amp; Etkinlikler</h1>
+        <p class="section-subtitle">Video yayın tarihleri, özel etkinlikler, turnuvalar ve oynanacak oyunlar</p>
+      </div>
+    </div>
+
+    <div class="calendar-layout">
+      <div class="cal-main-card">
+        <div class="cal-topbar">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" id="cal-prev" aria-label="Önceki ay">‹</button>
+            <h2 class="cal-month-title" id="cal-month-title">Yükleniyor...</h2>
+            <button class="cal-nav-btn" id="cal-next" aria-label="Sonraki ay">›</button>
+          </div>
+
+          <div class="cal-legend">
+            <span class="legend-item"><i class="legend-dot video"></i> Video</span>
+            <span class="legend-item"><i class="legend-dot turnuva"></i> Turnuva</span>
+            <span class="legend-item"><i class="legend-dot ozel"></i> Özel Etkinlik</span>
+            <span class="legend-item"><i class="legend-dot stream"></i> Yayın</span>
+          </div>
+        </div>
+
+        <div class="cal-grid-labels">
+          <div class="cal-day-label">Pzt</div>
+          <div class="cal-day-label">Sal</div>
+          <div class="cal-day-label">Çar</div>
+          <div class="cal-day-label">Per</div>
+          <div class="cal-day-label">Cum</div>
+          <div class="cal-day-label">Cmt</div>
+          <div class="cal-day-label">Paz</div>
+        </div>
+
+        <div id="cal-grid" class="cal-grid"></div>
+      </div>
+
+      <aside class="upcoming-panel">
+        <div class="upcoming-header">
+          <h3>Yaklaşan Etkinlikler</h3>
+          <span class="upcoming-badge">TAKVİM</span>
+        </div>
+        <div class="upcoming-list" id="upcoming-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="AgafliX" class="footer-logo" />
+      <p class="footer-text">© 2026 <span>AgafliX</span></p>
+    </div>
+  </footer>
+</main>
+
+<!-- ========================================================
+     OYUNLAR SAYFASI
+     ======================================================== -->
+<main class="page" id="page-games">
+  <section class="section container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Oyunlar</h1>
+        <p class="section-subtitle">AgafliX içeriklerinde yer alan ve planlanan oyunlar</p>
+      </div>
+    </div>
+
+    <div id="games-grid" class="games-grid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="AgafliX" class="footer-logo" />
+      <p class="footer-text">© 2026 <span>AgafliX</span></p>
+    </div>
+  </footer>
+</main>
+
+<script src="data/videos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

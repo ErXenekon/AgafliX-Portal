@@ -1,0 +1,580 @@
+// ============================================================
+//  AgafliX — Main Application Logic
+// ============================================================
+
+const pages = document.querySelectorAll('.page');
+const navBtns = document.querySelectorAll('.nav-btn[data-page]');
+
+let selectedProdId = AGAFLIX_DATA.productions[0]?.id || null;
+let activeSeriesFilter = 'Tümü';
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+
+const MONTHS_TR = [
+  'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+  'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+];
+
+/* ===== NAVİGASYON ===== */
+function showPage(pageId) {
+  pages.forEach(p => p.classList.toggle('active', p.id === pageId));
+  navBtns.forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (pageId === 'page-home') {
+    animateHeroStats();
+    renderProductionStudio('home-production-studio', 'home-prod-selector');
+    renderHomeVideos();
+  }
+  if (pageId === 'page-videos') renderVideos();
+  if (pageId === 'page-tracker') renderProductionStudio('tracker-studio', 'tracker-prod-selector');
+  if (pageId === 'page-calendar') {
+    renderCalGrid();
+    renderUpcoming();
+  }
+  if (pageId === 'page-games') renderGames();
+}
+
+navBtns.forEach(btn => {
+  btn.addEventListener('click', () => showPage(btn.dataset.page));
+});
+
+document.querySelectorAll('[data-nav]').forEach(el => {
+  el.addEventListener('click', () => {
+    if (el.dataset.filter) {
+      activeSeriesFilter = el.dataset.filter;
+    }
+    showPage(el.dataset.nav);
+  });
+});
+
+/* ===== HERO STATS ===== */
+function animateHeroStats() {
+  const totVideos = AGAFLIX_DATA.videos.filter(v => v.status === 'published').length;
+  const totSeries = [...new Set(AGAFLIX_DATA.videos.map(v => v.series))].length;
+  const totGames = AGAFLIX_DATA.games.length;
+  const inProd = AGAFLIX_DATA.productions.length;
+
+  animCount('stat-videos', totVideos);
+  animCount('stat-series', totSeries);
+  animCount('stat-games', totGames);
+  animCount('stat-inprod', inProd);
+}
+
+function animCount(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let current = 0;
+  const step = Math.max(1, Math.ceil(target / 20));
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current;
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+/* ===== STÜDYO İKONLARI (SVG) ===== */
+function getStageIconSVG(key) {
+  const icons = {
+    planlama: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+    duyurulma: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`,
+    toplama: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>`,
+    derleme: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`,
+    yayinlama: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>`
+  };
+  return icons[key] || icons.planlama;
+}
+
+/* ===== GELİŞTİRME AŞAMASINDAKİ VİDEO STÜDYOSU ===== */
+function renderProductionStudio(containerId, selectorId) {
+  const container = document.getElementById(containerId);
+  const selector = document.getElementById(selectorId);
+  if (!container) return;
+
+  const productions = AGAFLIX_DATA.productions || [];
+  if (productions.length === 0) {
+    container.innerHTML = `<p style="color:var(--text-muted)">Şu anda yapım aşamasında proje yok.</p>`;
+    return;
+  }
+
+  const currentProd = productions.find(p => p.id === selectedProdId) || productions[0];
+  selectedProdId = currentProd.id;
+
+  if (selector) {
+    selector.innerHTML = productions.map(p => `
+      <button class="prod-select-btn ${p.id === selectedProdId ? 'active' : ''}" data-prod-id="${p.id}">
+        ${p.title.replace(/^AGAFLİX( BÜYÜK PROJE)?:\s*/i, '')}
+      </button>
+    `).join('');
+
+    selector.querySelectorAll('.prod-select-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedProdId = btn.dataset.prodId;
+        renderProductionStudio(containerId, selectorId);
+      });
+    });
+  }
+
+  const pillMap = {
+    done: { cls: 'done', label: 'TAMAMLANDI' },
+    active: { cls: 'active', label: 'CANLI AŞAMA' },
+    pending: { cls: 'pending', label: 'SIRADA' }
+  };
+
+  const stagesHTML = currentProd.stages.map(st => {
+    const pill = pillMap[st.status] || pillMap.pending;
+    return `
+      <div class="stage-row ${st.status}">
+        <div class="stage-row-left">
+          <div class="stage-icon-box">
+            ${getStageIconSVG(st.key)}
+          </div>
+          <div class="stage-info">
+            <div class="stage-title">${st.title}</div>
+            <div class="stage-desc">${st.desc}</div>
+            <span class="stage-pill ${pill.cls}">${pill.label}</span>
+          </div>
+        </div>
+
+        <div class="stage-row-right">
+          <div class="stage-time">${st.timeLabel}</div>
+          <div class="stage-percent">${st.percent}%</div>
+          <div class="stage-mini-bar">
+            <div class="stage-mini-fill" style="width:${st.percent}%"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="studio-wrapper">
+      <!-- Sol: Proje Kartı -->
+      <div class="studio-left-card">
+        <div class="studio-thumb-box">
+          <img src="${currentProd.thumbnail}" alt="${currentProd.title}" />
+          <div class="studio-thumb-overlay"></div>
+          <div class="studio-badge-top">
+            <span class="dot"></span>
+            YAPIM AŞAMASINDA
+          </div>
+          <button class="studio-play-btn" data-open-prod="${currentProd.id}" aria-label="Detayları aç">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="studio-left-body">
+          <div class="studio-stage-indicator">
+            ⚡ ${currentProd.activeStageLabel} (%${currentProd.progress})
+          </div>
+          <h3 class="studio-project-title">${currentProd.title}</h3>
+          <p class="studio-project-desc">${currentProd.description}</p>
+
+          <div class="studio-left-footer">
+            <button class="studio-detail-btn" data-open-prod="${currentProd.id}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+              Detay &amp; Notlar
+            </button>
+            <span class="studio-series-pill">${currentProd.game ? `🎮 ${currentProd.game}` : `🎬 ${currentProd.series}`}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ: İstatistikler ve Aşamalar -->
+      <div class="studio-right-col">
+        <div class="studio-stats-row">
+          <div class="studio-stat-card">
+            <span class="studio-stat-label">TOPLANAN EDİT / KLİP</span>
+            <span class="studio-stat-value yellow">${currentProd.clipsCount}</span>
+          </div>
+          <div class="studio-stat-card">
+            <span class="studio-stat-label">YAYINLANMA TARİHİ</span>
+            <span class="studio-stat-value">${currentProd.publishDateLabel}</span>
+          </div>
+          <div class="studio-stat-card">
+            <span class="studio-stat-label">BÖLÜM DAKİKASI</span>
+            <span class="studio-stat-value">${currentProd.durationLabel}</span>
+          </div>
+        </div>
+
+        <h4 class="studio-stages-heading">Yapım Aşamaları</h4>
+        <div class="studio-stages-list">
+          ${stagesHTML}
+        </div>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('[data-open-prod]').forEach(btn => {
+    btn.addEventListener('click', () => openProductionModal(currentProd));
+  });
+}
+
+function openProductionModal(prod) {
+  const overlay = document.getElementById('popup-overlay');
+  const popup = document.getElementById('event-popup');
+  if (!overlay || !popup) return;
+
+  popup.innerHTML = `
+    <button class="popup-close" id="popup-close-btn">✕</button>
+    <span class="upcoming-type-badge type-video">YAPIM DETAYI</span>
+    <h3 class="popup-title">${prod.title}</h3>
+    <div class="popup-meta">📁 Seri: <strong style="color:var(--text)">${prod.series}</strong>${prod.game ? ` · 🎮 Oyun: <strong style="color:var(--text)">${prod.game}</strong>` : ''}</div>
+    <div class="popup-meta">📅 Hedef Yayın: <strong style="color:var(--yellow)">${prod.publishDateLabel}</strong> · ⚡ İlerleme: <strong style="color:var(--yellow)">%${prod.progress}</strong></div>
+    <div class="popup-desc">
+      <strong style="display:block;margin-bottom:6px;color:var(--yellow)">Editör Notu:</strong>
+      ${prod.notes}
+    </div>
+  `;
+
+  overlay.classList.add('visible');
+  popup.classList.add('visible');
+
+  document.getElementById('popup-close-btn')?.addEventListener('click', closePopup);
+  overlay.onclick = closePopup;
+}
+
+/* ===== VİDEOLAR ===== */
+function renderHomeVideos() {
+  const grid = document.getElementById('home-videos-grid');
+  if (!grid) return;
+
+  const latest = AGAFLIX_DATA.videos.slice(0, 4);
+  grid.innerHTML = latest.map(v => videoCardHTML(v)).join('');
+  bindVideoClicks(grid);
+}
+
+function renderVideos() {
+  const grid = document.getElementById('videos-grid');
+  const seriesTabs = document.getElementById('series-tabs');
+  if (!grid || !seriesTabs) return;
+
+  const allSeries = ['Tümü', ...new Set(AGAFLIX_DATA.videos.map(v => v.series))];
+
+  seriesTabs.innerHTML = allSeries.map(s => `
+    <button class="series-tab ${s === activeSeriesFilter ? 'active' : ''}" data-series="${s}">${s}</button>
+  `).join('');
+
+  seriesTabs.querySelectorAll('.series-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeSeriesFilter = btn.dataset.series;
+      renderVideos();
+    });
+  });
+
+  const filtered = activeSeriesFilter === 'Tümü'
+    ? AGAFLIX_DATA.videos
+    : AGAFLIX_DATA.videos.filter(v => v.series === activeSeriesFilter);
+
+  grid.innerHTML = filtered.map(v => videoCardHTML(v)).join('');
+  bindVideoClicks(grid);
+}
+
+function bindVideoClicks(container) {
+  container.querySelectorAll('.video-card[data-video-id]').forEach(card => {
+    card.addEventListener('click', () => {
+      const video = AGAFLIX_DATA.videos.find(v => v.id === card.dataset.videoId);
+      if (video) openVideoDetailModal(video);
+    });
+  });
+}
+
+function formatVideoDate(v) {
+  if (v.dateLabel) return v.dateLabel;
+  if (v.publishDate) {
+    return new Date(v.publishDate).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  return 'Tarih Yok';
+}
+
+function openVideoDetailModal(v) {
+  const overlay = document.getElementById('popup-overlay');
+  const popup = document.getElementById('event-popup');
+  if (!overlay || !popup) return;
+
+  const isPublished = v.status === 'published';
+  const statusText = isPublished ? '✓ Yayında' : '⚙ Yapım Aşamasında';
+  const statusClass = isPublished ? 'status-published' : 'status-in-production';
+  const dateText = formatVideoDate(v);
+
+  const actionBtn = isPublished && v.youtubeUrl
+    ? `<a href="${v.youtubeUrl}" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/>
+        </svg>
+        YouTube'da İzle
+      </a>`
+    : `<button class="btn btn-primary" id="modal-go-tracker">⚙ Yapım Sürecini Gör</button>`;
+
+  const gameBox = v.game
+    ? `<div class="popup-info-box">
+        <span class="popup-info-label">Oyun</span>
+        <span class="popup-info-val">🎮 ${v.game}</span>
+      </div>`
+    : `<div class="popup-info-box">
+        <span class="popup-info-label">Seri</span>
+        <span class="popup-info-val">🎬 ${v.series}</span>
+      </div>`;
+
+  popup.innerHTML = `
+    <button class="popup-close" id="popup-close-btn">✕</button>
+    <img src="${v.thumbnail}" alt="${v.title}" class="popup-video-cover" />
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <span class="upcoming-type-badge type-video">${v.series}</span>
+      <span class="status-badge ${statusClass}">${statusText}</span>
+    </div>
+    <h3 class="popup-title">${v.title}</h3>
+
+    <div class="popup-info-grid">
+      ${gameBox}
+      <div class="popup-info-box">
+        <span class="popup-info-label">Tarih</span>
+        <span class="popup-info-val">${dateText}</span>
+      </div>
+      <div class="popup-info-box">
+        <span class="popup-info-label">Süre</span>
+        <span class="popup-info-val" style="color:var(--yellow)">${v.duration || '--'}</span>
+      </div>
+    </div>
+
+    <div class="popup-desc" style="margin-top:4px">${v.description}</div>
+
+    <div class="popup-actions">
+      ${actionBtn}
+      <button class="btn btn-secondary" id="modal-close-secondary">Kapat</button>
+    </div>
+  `;
+
+  overlay.classList.add('visible');
+  popup.classList.add('visible');
+
+  document.getElementById('popup-close-btn')?.addEventListener('click', closePopup);
+  document.getElementById('modal-close-secondary')?.addEventListener('click', closePopup);
+  document.getElementById('modal-go-tracker')?.addEventListener('click', () => {
+    closePopup();
+    showPage('page-tracker');
+  });
+  overlay.onclick = closePopup;
+}
+
+function videoCardHTML(v) {
+  const statusClass = v.status === 'published' ? 'status-published' : 'status-in-production';
+  const statusText = v.status === 'published' ? '✓ Yayında' : '⚙ Yapımda';
+  const dateText = v.dateLabel
+    ? v.dateLabel
+    : (v.publishDate
+      ? new Date(v.publishDate).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' })
+      : 'Tarih Yok');
+  const metaLeft = v.game ? `🎮 ${v.game} · ${dateText}` : `📅 ${dateText}`;
+
+  return `
+    <article class="video-card" data-video-id="${v.id}" style="cursor:pointer">
+      <div class="video-thumb-wrap">
+        <img src="${v.thumbnail}" alt="${v.title}" class="video-thumb" loading="lazy" />
+        <span class="video-thumb-badge">${v.series}</span>
+        ${v.duration && v.duration !== '--' ? `<span class="video-duration-badge">${v.duration}</span>` : ''}
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">${v.title}</h3>
+        <p class="video-desc">${v.description}</p>
+        <div class="video-meta">
+          <span class="video-game-tag">${metaLeft}</span>
+          <span class="status-badge ${statusClass}">${statusText}</span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+/* ===== TAKVİM ===== */
+function initCalendarControls() {
+  document.getElementById('cal-prev')?.addEventListener('click', () => stepMonth(-1));
+  document.getElementById('cal-next')?.addEventListener('click', () => stepMonth(1));
+}
+
+function stepMonth(dir) {
+  calMonth += dir;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalGrid();
+}
+
+function renderCalGrid() {
+  const title = document.getElementById('cal-month-title');
+  if (title) title.textContent = `${MONTHS_TR[calMonth]} ${calYear}`;
+
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+
+  const today = new Date();
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+  const eventMap = {};
+  AGAFLIX_DATA.events.forEach(ev => {
+    if (!eventMap[ev.date]) eventMap[ev.date] = [];
+    eventMap[ev.date].push(ev);
+  });
+
+  let html = '';
+  for (let i = 0; i < startOffset; i++) {
+    html += '<div class="cal-day empty"></div>';
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const events = eventMap[dateStr] || [];
+    const isToday = today.getFullYear() === calYear && today.getMonth() === calMonth && today.getDate() === day;
+    const hasEvent = events.length > 0;
+
+    const dotsHTML = events.map(e => `<span class="cal-event-dot ${e.type}"></span>`).join('');
+    const previewHTML = hasEvent
+      ? `<div class="cal-event-mini">${events[0].title}${events.length > 1 ? ` +${events.length - 1}` : ''}</div>`
+      : '';
+
+    html += `
+      <div class="cal-day ${isToday ? 'today' : ''} ${hasEvent ? 'has-event' : ''}" ${hasEvent ? `data-date="${dateStr}"` : ''}>
+        <div class="cal-day-num">${day}</div>
+        <div class="cal-event-dots">${dotsHTML}</div>
+        ${previewHTML}
+      </div>
+    `;
+  }
+
+  grid.innerHTML = html;
+
+  grid.querySelectorAll('.cal-day.has-event').forEach(cell => {
+    cell.addEventListener('click', () => {
+      const dateStr = cell.dataset.date;
+      openEventPopup(eventMap[dateStr] || [], dateStr);
+    });
+  });
+}
+
+function renderUpcoming() {
+  const list = document.getElementById('upcoming-list');
+  if (!list) return;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const upcoming = AGAFLIX_DATA.events
+    .filter(ev => new Date(ev.date) >= today)
+    .sort((a, b) => new Date(a.date) - new Date(b.date))
+    .slice(0, 6);
+
+  if (upcoming.length === 0) {
+    list.innerHTML = `<p style="color:var(--text-muted);font-size:0.85rem">Yaklaşan etkinlik bulunmuyor.</p>`;
+    return;
+  }
+
+  list.innerHTML = upcoming.map(ev => {
+    const d = new Date(ev.date);
+    const day = d.getDate();
+    const month = MONTHS_TR[d.getMonth()].slice(0, 3);
+
+    return `
+      <div class="upcoming-item" data-date="${ev.date}">
+        <div class="upcoming-date-box">
+          <span class="upcoming-date-day">${day}</span>
+          <span class="upcoming-date-month">${month}</span>
+        </div>
+        <div class="upcoming-info">
+          <span class="upcoming-type-badge type-${ev.type}">${typeLabel(ev.type)}</span>
+          <div class="upcoming-name">${ev.title}</div>
+          <div class="upcoming-game">🎮 ${ev.game}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  list.querySelectorAll('.upcoming-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const evs = AGAFLIX_DATA.events.filter(e => e.date === item.dataset.date);
+      openEventPopup(evs, item.dataset.date);
+    });
+  });
+}
+
+function typeLabel(type) {
+  return { video: 'Video', turnuva: 'Turnuva', ozel: 'Özel Etkinlik', stream: 'Yayın' }[type] || type;
+}
+
+function openEventPopup(events, dateStr) {
+  const overlay = document.getElementById('popup-overlay');
+  const popup = document.getElementById('event-popup');
+  if (!overlay || !popup || events.length === 0) return;
+
+  const ev = events[0];
+  const d = new Date(dateStr);
+  const dateDisplay = d.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  const extraHTML = events.length > 1
+    ? `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+        ${events.slice(1).map(e => `<div style="font-size:0.85rem;color:var(--text-muted);margin-top:4px">+ ${e.title} (${e.game})</div>`).join('')}
+       </div>`
+    : '';
+
+  popup.innerHTML = `
+    <button class="popup-close" id="popup-close-btn">✕</button>
+    <span class="upcoming-type-badge type-${ev.type}">${typeLabel(ev.type)}</span>
+    <h3 class="popup-title">${ev.title}</h3>
+    <div class="popup-meta">📅 ${dateDisplay}</div>
+    <div class="popup-meta">🎮 Oynanacak Oyun: <strong style="color:var(--yellow)">${ev.game}</strong></div>
+    <div class="popup-desc">${ev.description}</div>
+    ${extraHTML}
+  `;
+
+  overlay.classList.add('visible');
+  popup.classList.add('visible');
+
+  document.getElementById('popup-close-btn')?.addEventListener('click', closePopup);
+  overlay.onclick = closePopup;
+}
+
+function closePopup() {
+  document.getElementById('popup-overlay')?.classList.remove('visible');
+  document.getElementById('event-popup')?.classList.remove('visible');
+}
+
+/* ===== OYUNLAR ===== */
+function renderGames() {
+  const grid = document.getElementById('games-grid');
+  if (!grid) return;
+
+  grid.innerHTML = AGAFLIX_DATA.games.map(g => {
+    const statusCls = { 'tamamlandı': 'tamamlandı', 'devam ediyor': 'devam', 'yakında': 'yakında' }[g.status] || 'yakında';
+    const statusTxt = { 'tamamlandı': '✓ Tamamlandı', 'devam ediyor': '⚙ Devam Ediyor', 'yakında': '⏳ Yakında' }[g.status] || g.status;
+    const seriesHTML = g.series.map(s => `<span class="game-series-tag">${s}</span>`).join('');
+
+    return `
+      <article class="game-card">
+        <div class="game-cover-wrap">
+          <img src="${g.cover}" alt="${g.name}" loading="lazy" />
+        </div>
+        <div class="game-card-body">
+          <div class="game-top-row">
+            <h3 class="game-name">${g.icon} ${g.name}</h3>
+            <span class="game-status ${statusCls}">${statusTxt}</span>
+          </div>
+          <p class="game-desc">${g.description}</p>
+          <div class="game-footer">
+            <span>${g.contentCount} içerik</span>
+            <div>${seriesHTML}</div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+/* ===== BAŞLAT ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  initCalendarControls();
+  showPage('page-home');
+});
