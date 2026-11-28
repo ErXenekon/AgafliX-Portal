@@ -211,13 +211,13 @@ const AGAFLIX_DATA = {
       game: null,
       thumbnail: "assets/derleme-8.png",
       activeStageLabel: "EDİTLERİ DERLEME",
-      progress: 20,
+      progress: 25,
       clipsCount: "--",
-      specialEdits: "--",
+      specialEdits: "17",
       publishDateLabel: "Bilinmiyor",
       durationLabel: "--",
       description: "Sekizinci derleme bölümünün editleri derleniyor. Çok yakında AgafliX YouTube kanalında.",
-      notes: "Editleri derleme aşaması %20 seviyesinde devam ediyor.",
+      notes: "Editleri derleme aşaması %25 seviyesinde devam ediyor.",
       stages: [
         {
           key: "planlama",
