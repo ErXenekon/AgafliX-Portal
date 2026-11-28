@@ -192,6 +192,10 @@ function renderProductionStudio(containerId, selectorId) {
             <span class="studio-stat-value yellow">${currentProd.clipsCount}</span>
           </div>
           <div class="studio-stat-card">
+            <span class="studio-stat-label">ÖZEL EDİT</span>
+            <span class="studio-stat-value yellow">${currentProd.specialEdits || '--'}</span>
+          </div>
+          <div class="studio-stat-card">
             <span class="studio-stat-label">YAYINLANMA TARİHİ</span>
             <span class="studio-stat-value">${currentProd.publishDateLabel}</span>
           </div>
@@ -224,7 +228,7 @@ function openProductionModal(prod) {
     <span class="upcoming-type-badge type-video">YAPIM DETAYI</span>
     <h3 class="popup-title">${prod.title}</h3>
     <div class="popup-meta">📁 Seri: <strong style="color:var(--text)">${prod.series}</strong>${prod.game ? ` · 🎮 Oyun: <strong style="color:var(--text)">${prod.game}</strong>` : ''}</div>
-    <div class="popup-meta">📅 Hedef Yayın: <strong style="color:var(--yellow)">${prod.publishDateLabel}</strong> · ⚡ İlerleme: <strong style="color:var(--yellow)">%${prod.progress}</strong></div>
+    <div class="popup-meta">📅 Hedef Yayın: <strong style="color:var(--yellow)">${prod.publishDateLabel}</strong> · ⚡ İlerleme: <strong style="color:var(--yellow)">%${prod.progress}</strong> · ✨ Özel Edit: <strong style="color:var(--yellow)">${prod.specialEdits || '--'}</strong></div>
     <div class="popup-desc">
       <strong style="display:block;margin-bottom:6px;color:var(--yellow)">Editör Notu:</strong>
       ${prod.notes}

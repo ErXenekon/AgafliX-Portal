@@ -213,6 +213,7 @@ const AGAFLIX_DATA = {
       activeStageLabel: "EDİTLERİ DERLEME",
       progress: 20,
       clipsCount: "--",
+      specialEdits: "--",
       publishDateLabel: "Bilinmiyor",
       durationLabel: "--",
       description: "Sekizinci derleme bölümünün editleri derleniyor. Çok yakında AgafliX YouTube kanalında.",

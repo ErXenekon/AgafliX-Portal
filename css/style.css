@@ -590,8 +590,14 @@ a {
 
 .studio-stats-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
+}
+
+@media (max-width: 1180px) {
+  .studio-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .studio-stat-card {
