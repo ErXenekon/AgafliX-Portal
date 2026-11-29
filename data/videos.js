@@ -212,7 +212,7 @@ const AGAFLIX_DATA = {
       thumbnail: "assets/derleme-8.png",
       activeStageLabel: "EDİTLERİ DERLEME",
       progress: 25,
-      clipsCount: "--",
+      clipsCount: "45",
       specialEdits: "17",
       publishDateLabel: "Bilinmiyor",
       durationLabel: "--",
