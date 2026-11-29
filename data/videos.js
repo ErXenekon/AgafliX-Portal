@@ -249,7 +249,7 @@ const AGAFLIX_DATA = {
           desc: "Editleri derleme ve kurgu süreci devam ediyor.",
           status: "active",
           timeLabel: "Saat/tarih bekleniyor",
-          percent: 20
+          percent: 25
         },
         {
           key: "yayinlama",
