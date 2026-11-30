@@ -260,6 +260,62 @@ const AGAFLIX_DATA = {
           percent: 0
         }
       ]
+    },
+    {
+      id: "prod-gta6-ozet",
+      title: "AGAFLİX BÜYÜK PROJE: GTA 6 Oyun Özeti",
+      series: "Oyun Özeti",
+      game: "GTA 6",
+      thumbnail: "assets/gta6-logo.png",
+      activeStageLabel: "PLANLAMA",
+      progress: 20,
+      clipsCount: 0,
+      publishDateLabel: "Yakında",
+      durationLabel: "--",
+      description: "GTA 6 çıktığında Agalar ekibinin tüm hikayesini ve kaosunu kapsayacak dev oyun özeti projesi.",
+      notes: "Oyun çıkışı ve ekip takvimi planlanıyor.",
+      stages: [
+        {
+          key: "planlama",
+          title: "PLANLAMA",
+          desc: "Ekip rolleri ve kayıt düzeni planlanıyor.",
+          status: "active",
+          timeLabel: "Devam ediyor",
+          percent: 20
+        },
+        {
+          key: "duyurulma",
+          title: "DUYURULMA",
+          desc: "Bu aşama için bilgi bekleniyor.",
+          status: "pending",
+          timeLabel: "Saat/tarih bekleniyor",
+          percent: 0
+        },
+        {
+          key: "toplama",
+          title: "EDİTLERİ TOPLAMA",
+          desc: "Bu aşama için bilgi bekleniyor.",
+          status: "pending",
+          timeLabel: "Saat/tarih bekleniyor",
+          percent: 0
+        },
+        {
+          key: "derleme",
+          title: "EDİTLERİ DERLEME",
+          desc: "Bu aşama için bilgi bekleniyor.",
+          status: "pending",
+          timeLabel: "Saat/tarih bekleniyor",
+          percent: 0
+        },
+        {
+          key: "yayinlama",
+          title: "YAYINLAMA",
+          desc: "Bu aşama için bilgi bekleniyor.",
+          status: "pending",
+          timeLabel: "Saat/tarih bekleniyor",
+          percent: 0
+        }
+      ]
     }
   ],
 
