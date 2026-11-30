@@ -282,6 +282,7 @@ const AGAFLIX_DATA = {
       thumbnail: "assets/veyraoteli.jpg",
       activeStageLabel: "EDITLEME",
       progress: 20,
+      clipsCount: "--",
       publishDateLabel: "Yakında",
       durationLabel: "--",
       description: "Agaların ilk film projesi.",
