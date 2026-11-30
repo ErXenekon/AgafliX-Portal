@@ -15,7 +15,7 @@ const AGAFLIX_DATA = {
       id: "forest-ozet",
       title: "The Forest Oyun Özeti",
       series: "Oyun Özeti",
-      thumbnail: "assets/forest-coved.png",
+      thumbnail: "assets/forest-cover.png",
       youtubeUrl: "https://youtu.be/pCzLByxT_z8?si=lXN8CM8Pckbgh2Ti",
       publishDate: "2026-09-18",
       status: "published",
