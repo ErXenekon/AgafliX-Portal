@@ -185,21 +185,20 @@ const AGAFLIX_DATA = {
       duration: "8dk",
       description: "Shorts serisinin ilk videosu."
     },
-
-    // --- YAPIM AŞAMASINDA ---
-    {
+{
       id: "derleme-8",
       title: "AgafliX Video Derlemesi 8",
       series: "Video Derlemesi",
       thumbnail: "assets/derleme-8.png",
-      youtubeUrl: null,
-      publishDate: null,
-      dateLabel: "Bugün 22.15",
-      status: "in-production",
+      youtubeUrl: "https://youtu.be/_lN8zal_ui4?si=foR-ns3xnL8Ou2uY",
+      publishDate: "2026-11-30",
+      status: "published",
       game: null,
       duration: "21dk",
-      description: "8. derleme montaj ve kurgu aşamasında. Çok yakında yayında!"
+      description: "GTA 6 temasıyla derleme serimizin sekizinci bölümü sizlerle."
     },
+
+    // --- YAPIM AŞAMASINDA ---
     {
       id: "film-1",
       title: "Veyra Oteli: Cinayetin Peşinde",
@@ -224,13 +223,13 @@ const AGAFLIX_DATA = {
       game: null,
       thumbnail: "assets/derleme-8.png",
       activeStageLabel: "YAYINLAMA",
-      progress: 99,
+      progress: 100,
       clipsCount: "45",
       specialEdits: "17",
-      publishDateLabel: "Bugün 22.15",
+      publishDateLabel: "Yayında",
       durationLabel: "21dk",
-      description: "Sekizinci derleme bölümünün editleri derleniyor. Çok yakında AgafliX YouTube kanalında.",
-      notes: "Editleri derleme aşaması %95 seviyesinde devam ediyor.",
+      description: "Sekizinci derleme bölümü kanalda yayında.",
+      notes: "Video %100 seviyesinde tamamlandı.",
       stages: [
         {
           key: "planlama",
@@ -267,10 +266,10 @@ const AGAFLIX_DATA = {
         {
           key: "yayinlama",
           title: "YAYINLAMA",
-          desc: "Youtube'a yüklemek kaldı.",
+          desc: "Youtube'a yüklendi.",
           status: "active",
-          timeLabel: "Bugün 22.15",
-          percent: 95
+          timeLabel: "Yayında",
+          percent: 100
         }
       ]
     },
