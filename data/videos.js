@@ -210,7 +210,7 @@ const AGAFLIX_DATA = {
       dateLabel: "Bilinmiyor",
       status: "in-production",
       game: null,
-      duration: "--",
+      duration: "10dk+",
       description: "Rambo tarafından yapılan film yapım aşamasında."
     }
   ],
