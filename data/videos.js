@@ -197,7 +197,7 @@ const AGAFLIX_DATA = {
       dateLabel: "Bilinmiyor",
       status: "in-production",
       game: null,
-      duration: "--",
+      duration: "21dk",
       description: "8. derleme montaj ve kurgu aşamasında. Çok yakında yayında!"
     },
     {
@@ -228,9 +228,9 @@ const AGAFLIX_DATA = {
       clipsCount: "45",
       specialEdits: "17",
       publishDateLabel: "Bilinmiyor",
-      durationLabel: "--",
+      durationLabel: "21dk",
       description: "Sekizinci derleme bölümünün editleri derleniyor. Çok yakında AgafliX YouTube kanalında.",
-      notes: "Editleri derleme aşaması %25 seviyesinde devam ediyor.",
+      notes: "Editleri derleme aşaması %50 seviyesinde devam ediyor.",
       stages: [
         {
           key: "planlama",
@@ -262,7 +262,7 @@ const AGAFLIX_DATA = {
           desc: "Editleri derleme ve kurgu süreci devam ediyor.",
           status: "active",
           timeLabel: "Saat/tarih bekleniyor",
-          percent: 25
+          percent: 50
         },
         {
           key: "yayinlama",
