@@ -15,7 +15,7 @@ const AGAFLIX_DATA = {
       id: "forest-ozet",
       title: "The Forest Oyun Özeti",
       series: "Oyun Özeti",
-      thumbnail: "assets/forest-cover.png",
+      thumbnail: "assets/forest-coved.png",
       youtubeUrl: "https://youtu.be/pCzLByxT_z8?si=lXN8CM8Pckbgh2Ti",
       publishDate: "2026-09-18",
       status: "published",
@@ -194,7 +194,7 @@ const AGAFLIX_DATA = {
       thumbnail: "assets/derleme-8.png",
       youtubeUrl: null,
       publishDate: null,
-      dateLabel: "Bilinmiyor",
+      dateLabel: "Bugün 22.15",
       status: "in-production",
       game: null,
       duration: "21dk",
@@ -223,11 +223,11 @@ const AGAFLIX_DATA = {
       series: "Video Derlemesi",
       game: null,
       thumbnail: "assets/derleme-8.png",
-      activeStageLabel: "EDİTLERİ DERLEME",
-      progress: 95,
+      activeStageLabel: "YAYINLAMA",
+      progress: 99,
       clipsCount: "45",
       specialEdits: "17",
-      publishDateLabel: "Bilinmiyor",
+      publishDateLabel: "Bugün 22.15",
       durationLabel: "21dk",
       description: "Sekizinci derleme bölümünün editleri derleniyor. Çok yakında AgafliX YouTube kanalında.",
       notes: "Editleri derleme aşaması %95 seviyesinde devam ediyor.",
@@ -259,18 +259,18 @@ const AGAFLIX_DATA = {
         {
           key: "derleme",
           title: "EDİTLERİ DERLEME",
-          desc: "Editleri derleme ve kurgu süreci devam ediyor.",
-          status: "active",
-          timeLabel: "Saat/tarih bekleniyor",
-          percent: 95
+          desc: "Editleri derleme ve kurgu süreci tamamlandı.",
+          status: "done",
+          timeLabel: "Tamamlandı",
+          percent: 100
         },
         {
           key: "yayinlama",
           title: "YAYINLAMA",
-          desc: "Bu aşama için bilgi bekleniyor.",
-          status: "pending",
-          timeLabel: "Bilinmiyor",
-          percent: 0
+          desc: "Youtube'a yüklemek kaldı.",
+          status: "active",
+          timeLabel: "Bugün 22.15",
+          percent: 95
         }
       ]
     },
