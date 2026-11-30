@@ -199,6 +199,19 @@ const AGAFLIX_DATA = {
       game: null,
       duration: "--",
       description: "8. derleme montaj ve kurgu aşamasında. Çok yakında yayında!"
+    },
+    {
+      id: "film-1",
+      title: "Veyra Oteli: Cinayetin Peşinde",
+      series: "Film",
+      thumbnail: "assets/veyraoteli.jpg",
+      youtubeUrl: null,
+      publishDate: null,
+      dateLabel: "Bilinmiyor",
+      status: "in-production",
+      game: null,
+      duration: "--",
+      description: "Rambo tarafından yapılan film yapım aşamasında."
     }
   ],
 
@@ -262,50 +275,42 @@ const AGAFLIX_DATA = {
       ]
     },
     {
-      id: "prod-gta6-ozet",
-      title: "AGAFLİX BÜYÜK PROJE: GTA 6 Oyun Özeti",
-      series: "Oyun Özeti",
-      game: "GTA 6",
-      thumbnail: "assets/gta6-logo.png",
-      activeStageLabel: "PLANLAMA",
+      id: "prod-veyra-oteli",
+      title: "Veyra Oteli: Cinayetin Peşinde",
+      series: "Film",
+      game: null,
+      thumbnail: "assets/veyraoteli.jpg",
+      activeStageLabel: "EDITLEME",
       progress: 20,
       clipsCount: 0,
       publishDateLabel: "Yakında",
       durationLabel: "--",
-      description: "GTA 6 çıktığında Agalar ekibinin tüm hikayesini ve kaosunu kapsayacak dev oyun özeti projesi.",
-      notes: "Oyun çıkışı ve ekip takvimi planlanıyor.",
+      description: "Agaların ilk film projesi.",
+      notes: "Rambo tarafından yapımına devam ediliyor.",
       stages: [
         {
           key: "planlama",
           title: "PLANLAMA",
-          desc: "Ekip rolleri ve kayıt düzeni planlanıyor.",
-          status: "active",
-          timeLabel: "Devam ediyor",
-          percent: 20
+          desc: "Ekip rolleri ve kayıt düzeni tamamlandı.",
+          status: "done",
+          timeLabel: "Tamamlandı",
+          percent: 100
         },
         {
           key: "duyurulma",
           title: "DUYURULMA",
-          desc: "Bu aşama için bilgi bekleniyor.",
-          status: "pending",
-          timeLabel: "Saat/tarih bekleniyor",
-          percent: 0
+          desc: "Grupta duyuruldu.",
+          status: "done",
+          timeLabel: "Tamamlandı",
+          percent: 100
         },
         {
-          key: "toplama",
-          title: "EDİTLERİ TOPLAMA",
-          desc: "Bu aşama için bilgi bekleniyor.",
-          status: "pending",
+          key: "editleme",
+          title: "EDITLEME",
+          desc: "Editleme aşaması devam ediyor.",
+          status: "done",
           timeLabel: "Saat/tarih bekleniyor",
-          percent: 0
-        },
-        {
-          key: "derleme",
-          title: "EDİTLERİ DERLEME",
-          desc: "Bu aşama için bilgi bekleniyor.",
-          status: "pending",
-          timeLabel: "Saat/tarih bekleniyor",
-          percent: 0
+          percent: 20
         },
         {
           key: "yayinlama",
