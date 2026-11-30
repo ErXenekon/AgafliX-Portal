@@ -230,7 +230,7 @@ const AGAFLIX_DATA = {
       publishDateLabel: "Bilinmiyor",
       durationLabel: "21dk",
       description: "Sekizinci derleme bölümünün editleri derleniyor. Çok yakında AgafliX YouTube kanalında.",
-      notes: "Editleri derleme aşaması %50 seviyesinde devam ediyor.",
+      notes: "Editleri derleme aşaması %85 seviyesinde devam ediyor.",
       stages: [
         {
           key: "planlama",
@@ -262,7 +262,7 @@ const AGAFLIX_DATA = {
           desc: "Editleri derleme ve kurgu süreci devam ediyor.",
           status: "active",
           timeLabel: "Saat/tarih bekleniyor",
-          percent: 50
+          percent: 85
         },
         {
           key: "yayinlama",
@@ -284,7 +284,7 @@ const AGAFLIX_DATA = {
       progress: 20,
       clipsCount: "--",
       publishDateLabel: "Yakında",
-      durationLabel: "--",
+      durationLabel: "10dk+",
       description: "Agaların ilk film projesi.",
       notes: "Rambo tarafından yapımına devam ediliyor.",
       stages: [
