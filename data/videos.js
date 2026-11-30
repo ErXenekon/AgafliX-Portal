@@ -308,7 +308,7 @@ const AGAFLIX_DATA = {
           key: "editleme",
           title: "EDITLEME",
           desc: "Editleme aşaması devam ediyor.",
-          status: "done",
+          status: "active",
           timeLabel: "Saat/tarih bekleniyor",
           percent: 20
         },
