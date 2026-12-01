@@ -280,7 +280,7 @@ const AGAFLIX_DATA = {
       game: null,
       thumbnail: "assets/veyraoteli.jpg",
       activeStageLabel: "EDITLEME",
-      progress: 20,
+      progress: 50,
       clipsCount: "--",
       publishDateLabel: "Yakında",
       durationLabel: "10dk+",
@@ -309,7 +309,7 @@ const AGAFLIX_DATA = {
           desc: "Editleme aşaması devam ediyor.",
           status: "active",
           timeLabel: "Saat/tarih bekleniyor",
-          percent: 20
+          percent: 50
         },
         {
           key: "yayinlama",
