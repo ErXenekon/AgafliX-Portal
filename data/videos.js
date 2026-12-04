@@ -134,6 +134,18 @@ const AGAFLIX_DATA = {
       duration: "10dk",
       description: "AgafliX'in ilk videosu, bir efsanenin başlangıcı..."
     },
+{
+id: "derleme-8",
+      title: "AgafliX Video Derlemesi 8",
+      series: "Video Derlemesi",
+      thumbnail: "assets/derleme-8.png",
+      youtubeUrl: "https://youtu.be/_lN8zal_ui4?si=foR-ns3xnL8Ou2uY",
+      publishDate: "2026-11-30",
+      status: "published",
+      game: null,
+      duration: "21dk",
+      description: "GTA 6 temasıyla derleme serimizin sekizinci bölümü sizlerle."
+    },
 
     // --- AGAFLIX SHORTS SERİSİ ---
     {
@@ -185,20 +197,8 @@ const AGAFLIX_DATA = {
       duration: "8dk",
       description: "Shorts serisinin ilk videosu."
     },
-{
-      id: "derleme-8",
-      title: "AgafliX Video Derlemesi 8",
-      series: "Video Derlemesi",
-      thumbnail: "assets/derleme-8.png",
-      youtubeUrl: "https://youtu.be/_lN8zal_ui4?si=foR-ns3xnL8Ou2uY",
-      publishDate: "2026-11-30",
-      status: "published",
-      game: null,
-      duration: "21dk",
-      description: "GTA 6 temasıyla derleme serimizin sekizinci bölümü sizlerle."
-    },
 
-    // --- YAPIM AŞAMASINDA ---
+    // --- FİLMLER ---
     {
       id: "film-1",
       title: "Veyra Oteli: Cinayetin Peşinde",
@@ -207,12 +207,15 @@ const AGAFLIX_DATA = {
       youtubeUrl: null,
       publishDate: null,
       dateLabel: "Bilinmiyor",
-      status: "in-production",
+      status: "published",
       game: null,
-      duration: "10dk+",
-      description: "Rambo tarafından yapılan film yapım aşamasında."
+      duration: "7dk",
+      description: "Rambo tarafından yapılan film yayında."
     }
-  ],
+],
+
+    // --- YAPIM AŞAMASINDA ---
+    
 
   // ----- GELİŞTİRME / YAPIM AŞAMASINDAKİ VİDEOLAR -----
   productions: [
@@ -280,12 +283,12 @@ const AGAFLIX_DATA = {
       game: null,
       thumbnail: "assets/veyraoteli.jpg",
       activeStageLabel: "EDITLEME",
-      progress: 50,
+      progress: 100,
       clipsCount: "--",
-      publishDateLabel: "Yakında",
-      durationLabel: "10dk+",
+      publishDateLabel: "Yayında",
+      durationLabel: "7dk+",
       description: "Agaların ilk film projesi.",
-      notes: "Rambo tarafından yapımına devam ediliyor.",
+      notes: "Rambo tarafından yapılan film yayında.",
       stages: [
         {
           key: "planlama",
@@ -306,18 +309,18 @@ const AGAFLIX_DATA = {
         {
           key: "editleme",
           title: "EDITLEME",
-          desc: "Editleme aşaması devam ediyor.",
-          status: "active",
-          timeLabel: "Saat/tarih bekleniyor",
-          percent: 50
+          desc: "Editleme aşaması tamamlandı.",
+          status: "done",
+          timeLabel: "Tamamlandı.",
+          percent: 100
         },
         {
           key: "yayinlama",
           title: "YAYINLAMA",
-          desc: "Bu aşama için bilgi bekleniyor.",
-          status: "pending",
-          timeLabel: "Saat/tarih bekleniyor",
-          percent: 0
+          desc: "Video yayınlandı.",
+          status: "active",
+          timeLabel: "Tamamlandı.",
+          percent: 100
         }
       ]
     }
