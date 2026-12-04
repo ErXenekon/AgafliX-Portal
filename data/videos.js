@@ -49,6 +49,19 @@ const AGAFLIX_DATA = {
     },
 
     // --- VİDEO DERLEMESİ ---
+{
+id: "derleme-8",
+      title: "AgafliX Video Derlemesi 8",
+      series: "Video Derlemesi",
+      thumbnail: "assets/derleme-8.png",
+      youtubeUrl: "https://youtu.be/_lN8zal_ui4?si=foR-ns3xnL8Ou2uY",
+      publishDate: "2026-11-30",
+      status: "published",
+      game: null,
+      duration: "21dk",
+      description: "GTA 6 temasıyla derleme serimizin sekizinci bölümü sizlerle."
+    },
+
     {
       id: "derleme-7",
       title: "Video Derlemesi #7",
@@ -134,18 +147,6 @@ const AGAFLIX_DATA = {
       duration: "10dk",
       description: "AgafliX'in ilk videosu, bir efsanenin başlangıcı..."
     },
-{
-id: "derleme-8",
-      title: "AgafliX Video Derlemesi 8",
-      series: "Video Derlemesi",
-      thumbnail: "assets/derleme-8.png",
-      youtubeUrl: "https://youtu.be/_lN8zal_ui4?si=foR-ns3xnL8Ou2uY",
-      publishDate: "2026-11-30",
-      status: "published",
-      game: null,
-      duration: "21dk",
-      description: "GTA 6 temasıyla derleme serimizin sekizinci bölümü sizlerle."
-    },
 
     // --- AGAFLIX SHORTS SERİSİ ---
     {
@@ -209,7 +210,7 @@ id: "derleme-8",
       dateLabel: "Bilinmiyor",
       status: "published",
       game: null,
-      duration: "7dk",
+      duration: "8dk",
       description: "Rambo tarafından yapılan film yayında."
     }
 ],
@@ -286,7 +287,7 @@ id: "derleme-8",
       progress: 100,
       clipsCount: "--",
       publishDateLabel: "Yayında",
-      durationLabel: "7dk+",
+      durationLabel: "8dk",
       description: "Agaların ilk film projesi.",
       notes: "Rambo tarafından yapılan film yayında.",
       stages: [
