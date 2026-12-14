@@ -33,6 +33,7 @@ function showPage(pageId) {
     renderUpcoming();
   }
   if (pageId === 'page-games') renderGames();
+  if (pageId === 'page-writer' && typeof initWriterPage === 'function') initWriterPage();
 }
 
 navBtns.forEach(btn => {

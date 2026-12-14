@@ -9,7 +9,8 @@
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -28,6 +29,7 @@
       <button class="nav-btn" data-page="page-tracker">Yapım Süreci</button>
       <button class="nav-btn" data-page="page-calendar">Takvim</button>
       <button class="nav-btn" data-page="page-games">Oyunlar</button>
+      <button class="nav-btn" data-page="page-writer">Yazar Köşesi</button>
     </nav>
 
     <a href="https://youtube.com/@agaflixofficial?si=Fx8QFT3eelIj5G4z" target="_blank" rel="noopener" class="nav-yt">
@@ -315,7 +317,105 @@
   </footer>
 </main>
 
+<!-- ========================================================
+     YAZAR KÖŞESİ SAYFASI
+     ======================================================== -->
+<main class="page" id="page-writer">
+  <section class="section container">
+
+    <!-- Kütüphane Görünümü -->
+    <div id="writer-home-view">
+      <div class="writer-hero-card">
+        <div class="writer-hero-left">
+          <span class="hero-pill"><span class="dot-live"></span> AGAFLİX YAZAR KÖŞESİ</span>
+          <h1 class="section-title" style="font-size:clamp(1.6rem,3vw,2.2rem)">Hikayeler &amp; Senaryolar</h1>
+          <p class="section-subtitle" style="max-width:600px">
+            Agalar evreninden hikayeler, senaryolar, karakter ansiklopedisi ve bölüm değerlendirme karneleri.
+          </p>
+        </div>
+        <div class="writer-quote-box">
+          <span class="writer-quote-label">💡 GÜNÜN İLHAMI</span>
+          <p id="writer-quote-text">"Kelimeler, zihnin görünmez haritalarıdır."</p>
+          <span id="writer-quote-author" class="writer-quote-author">— Bilinmeyen Yazar</span>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top:28px">
+        <div>
+          <h2 class="section-title">Eserler &amp; Seriler</h2>
+          <p class="section-subtitle">Okumak istediğin seriyi seç</p>
+        </div>
+        <div class="writer-stats-mini">
+          <div class="writer-stat-chip">
+            <strong id="writer-stat-series">0</strong>
+            <span>Proje</span>
+          </div>
+          <div class="writer-stat-chip">
+            <strong id="writer-stat-chapters">0</strong>
+            <span>Bölüm</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="writer-series-grid" class="writer-series-grid"></div>
+    </div>
+
+    <!-- Seri Detay Görünümü -->
+    <div id="writer-detail-view" class="hidden">
+      <button class="btn btn-secondary btn-sm" id="writer-back-btn" style="margin-bottom:20px">← Kütüphaneye Dön</button>
+
+      <div id="writer-series-header" class="writer-series-header-card"></div>
+
+      <div class="writer-subtabs">
+        <button class="writer-subtab-btn active" data-subtab="chapters">📚 Metin &amp; Bölümler</button>
+        <button class="writer-subtab-btn" data-subtab="world">👥 Evren &amp; Karakterler</button>
+      </div>
+
+      <!-- Alt Sekme 1: Bölümler -->
+      <div id="writer-subtab-chapters" class="writer-layout">
+        <aside class="writer-sidebar">
+          <div id="writer-season-box" class="writer-season-box">
+            <label for="writer-season-select">SEZON SEÇİMİ</label>
+            <select id="writer-season-select" class="writer-select"></select>
+            <div class="writer-season-meta">
+              <span>Sezon Ortalaması: <span id="writer-season-avg">--</span></span>
+              <button class="writer-matrix-link" id="writer-matrix-btn">📊 Gelişim Matrisi</button>
+            </div>
+          </div>
+
+          <div class="writer-chapters-heading">Bölümler</div>
+          <div id="writer-chapters-list" class="writer-chapters-list"></div>
+        </aside>
+
+        <div id="writer-chapter-reader" class="writer-reader-col"></div>
+      </div>
+
+      <!-- Alt Sekme 2: Evren & Karakterler -->
+      <div id="writer-subtab-world" class="hidden">
+        <div id="writer-world-grid" class="writer-world-grid"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Sezon Matrisi Modalı -->
+  <div class="popup-overlay" id="writer-matrix-overlay"></div>
+  <div class="writer-matrix-modal" id="writer-matrix-modal" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast -->
+  <div id="writer-toast" class="writer-toast"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="AgafliX" class="footer-logo" />
+      <p class="footer-text">© 2026 <span>AgafliX Portal</span></p>
+    </div>
+  </footer>
+</main>
+
 <script src="data/videos.js"></script>
+<script src="data/stories.js"></script>
+<script src="js/writer.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
