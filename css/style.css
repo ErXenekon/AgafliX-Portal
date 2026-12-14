@@ -1668,7 +1668,7 @@ a {
 
 .writer-series-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 20px;
 }
 
@@ -1809,7 +1809,7 @@ a {
 
 .writer-header-info {
   flex: 1;
-  min-width: 260px;
+  min-width: 0;
 }
 
 .writer-header-meta {
@@ -1906,6 +1906,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
 .writer-season-box {
@@ -2026,6 +2027,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 .writer-story-card,
@@ -2034,6 +2036,7 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   padding: 24px;
+  min-width: 0;
 }
 
 .writer-story-top {
@@ -2063,6 +2066,8 @@ a {
   line-height: 1.8;
   color: #e4e4ec;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   max-height: 460px;
   overflow-y: auto;
   padding-right: 6px;
@@ -2430,9 +2435,75 @@ a {
   .writer-hero-card,
   .writer-layout,
   .matrix-capture-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .writer-series-header-card {
+    padding: 18px;
+    gap: 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .writer-header-info h2 {
+    font-size: 1.4rem;
+  }
+  .writer-header-score {
+    justify-content: flex-start;
+  }
+  .writer-subtabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+  .writer-subtabs::-webkit-scrollbar {
+    display: none;
+  }
+  .writer-subtab-btn {
+    white-space: nowrap;
+    padding: 10px 14px;
+  }
+  .writer-chapters-list {
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .writer-story-card,
+  .writer-eval-card {
+    padding: 16px;
+  }
+  .writer-story-top,
+  .writer-eval-header {
+    flex-wrap: wrap;
+  }
+  .writer-story-top h3 {
+    font-size: 1.2rem;
+  }
+  .writer-story-content {
+    max-height: none;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    padding-right: 0;
   }
   .writer-metrics-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .writer-world-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .writer-matrix-modal {
+    width: calc(100vw - 20px);
+    max-height: 92vh;
+    padding: 16px;
+  }
+  .matrix-poster-col,
+  .matrix-grid-col {
+    min-width: 0;
+  }
+  .matrix-poster-box {
+    aspect-ratio: 16 / 9;
+    max-height: 180px;
+  }
+  .matrix-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
