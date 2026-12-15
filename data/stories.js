@@ -948,6 +948,75 @@ const AGAFLIX_STORIES = {
     }
   ],
   "worldElements": []
+},
+{
+  "id": "series-1797360567251",
+  "name": "Agalar: Demir Taht",
+  "genre": "Fantastik",
+  "type": "series",
+  "producer": "Abdurrahman Sancar",
+  "screenwriter": "Abdurrahman Sancar",
+  "coverType": "gradient",
+  "coverTheme": "from-indigo-600 to-violet-900",
+  "coverGradient": "linear-gradient(135deg, #4f46e5 0%, #4c1d95 100%)",
+  "desc": "Kıtanın en büyük devleti olan Agalar İmparatorluğu, uzun yıllardır İmparator Mert tarafından yönetilmektedir. İmparatorluğun başkenti Aktenak, görkemli kaleleri, büyük surları ve güçlü ordusuyla kıtanın en önemli şehridir. Ancak kuzeyden gelen bir haber, imparatorluğun geleceğini tehlikeye atacaktır.",
+  "seasons": [
+    {
+      "id": 1,
+      "name": "Sezon 1"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "chap-1797360587598",
+      "title": "İsyanın Başlangıcı",
+      "content": "### AGALAR: DEMİR TAHT\n\n### 1\\. Bölüm – İsyanın Başlangıcı\n\nYıl 847...\n\nKıtanın en büyük devleti olan Agalar İmparatorluğu, uzun yıllardır İmparator Mert tarafından yönetilmektedir. İmparatorluğun başkenti Aktenak, görkemli kaleleri, büyük surları ve güçlü ordusuyla kıtanın en önemli şehridir. Ancak kuzeyden gelen bir haber, imparatorluğun geleceğini tehlikeye atacaktır.\n\nKuzey Lordu Musa, imparatorluğa bağlılığını reddederek kendi krallığını ilan eder. Çevresindeki lordları da yanına çekerek büyük bir ordu toplamaya başlar.\n\nHaberi alan İmparator Mert, Aktenak Sarayı'nda acil bir konsey toplar. Toplantıya Başvezir Hifz ve Başkomutan Rambo da katılır. Rambo, isyanın vakit kaybetmeden bastırılması gerektiğini savunurken Hifz, Musa'nın arkasında başka güçlerin bulunduğundan şüphelenmektedir.\n\nİmparator Mert, Rambo'ya kuzeye giderek isyanı bastırmasını emreder.\n\nAncak imparatorluğun karşı karşıya olduğu tek tehlike Musa değildir. Batı Krallığı'nın hükümdarı Arda, imparatorluğun zayıfladığını düşünerek Mert'e asker göndermeyi reddeder. Böylece Agalar İmparatorluğu, yaklaşan savaşta yalnız kalma tehlikesiyle karşı karşıya gelir.\n\nBu sırada sarayda araştırma yapan Onur, yıllar öncesine ait gizli bir belge bulur. Belgede Musa'nın ailesiyle Hifz'in ailesi arasında yapılmış eski bir anlaşmadan bahsedilmektedir. Onur, bu sırrın ortaya çıkmasının büyük bir krize yol açabileceğini anlar.\n\nKuzeyde ise Musa, Karakaya Kalesi'nde savaş hazırlıklarını tamamlamaktadır. İmparatorluğa karşı büyük bir savaş başlatmaya kararlıdır.\n\nRambo'nun ordusu kuzeye doğru ilerlerken kıtanın dört bir yanında savaş hazırlıkları başlamıştır. Aktenak'ta ise İmparator Mert, kendisini bekleyen tehlikelerin henüz tamamını bilmemektedir.\n\nAgalar İmparatorluğu için uzun yıllar sürecek büyük mücadelenin ilk adımı atılmıştır.\n\nDemir Taht'ın kaderi artık belli değildir.",
+      "season": 1,
+      "createdDate": "15.12.2026",
+      "evaluation": {
+        "scores": {
+          "flow": 7,
+          "characters": 6,
+          "grammar": 8,
+          "original": 6
+        },
+        "feedback": "Hikayenin ilk bölümü olarak, evrenin tanıtımı ve temel çatışmaların okuyucuya aktarılması açısından işlevsel bir giriş yapılmış. Akıcılık genel olarak iyi düzeyde; olaylar hızlı bir şekilde gelişiyor ve ana tehditler (Kuzey Lordu Musa'nın isyanı, Batı Krallığı'nın tutumu ve Onur'un bulduğu gizli belge) net bir şekilde okuyucuya sunuluyor. Ancak olayların bu denli hızlı verilmesi, karakterlerin derinleşmesini ve motivasyonlarının yeterince işlenmesini engellemiş. Karakterler şimdilik biraz karton kalmış; İmparator Mert, Başvezir Hifz, Başkomutan Rambo ve Lord Musa gibi isimlerin kişisel motivasyonları ve aralarındaki dinamikler daha fazla diyalog ve sahne ile desteklenmeli. Yazım ve dilbilgisi kurallarına büyük ölçüde uyulmuş, anlatım dili sade ve anlaşılır. Özgünlük açısından ise klasik bir taht mücadelesi ve isyan kurgusu izlendiği söylenebilir; ancak Hifz ile Musa'nın ailesi arasındaki gizli anlaşma ve Onur'un bu sırrı keşfetmesi ilerleyen bölümler için merak uyandırıcı iyi bir gizem unsuru oluşturuyor. Sonraki bölümlerde olayların biraz daha yavaşlatılarak karakter gelişimine ve dünya inşasına odaklanılması hikayenin gücünü artıracaktır."
+      }
+    },
+    {
+      "id": "chap-1797361150269",
+      "title": "Karakaya'ya Giden Yol",
+      "content": "### AGALAR: DEMİR TAHT\n\n### 2\\. Bölüm – Karakaya'ya Giden Yol\n\nYıl 847 – Kışın İlk Günleri\n\nAktenak Sarayı'nda sabah başlamıştır. İmparator Mert, taht salonunda Başvezir Hifz ile görüşmektedir.\n\nMert: Kuzeyden başka haber var mı?\n\nHifz: Henüz yok efendim. Musa kendi topraklarında kalıyor. Ancak çevresindeki lordlarla sık sık görüştüğü söyleniyor.\n\nMert: Benden habersiz nasıl bu kadar güç topladı?\n\nHifz: Kuzey uzun zamandır kendi hâline bırakıldı. Bazı lordlar merkezin gücünü eskisi kadar hissetmiyor olabilir.\n\nMert bir süre düşünür.\n\nMert: Rambo'yu çağırın. Kuzeye kendisi gidecek.\n\n### Kuzey Yolu\n\nErtesi sabah Rambo, yanında birkaç muhafızla birlikte Aktenak'tan ayrılır. Hava oldukça soğuktur. Gün boyunca ilerledikten sonra küçük bir yerleşim yerine ulaşırlar.\n\nRambo, yol kenarında çalışan köylüleri görür ve atını durdurur.\n\nRambo: Bu topraklarda son zamanlarda neler oluyor?\n\nKöylü: Lord Musa'nın askerleri sık sık buradan geçiyor efendim.\n\nRambo: Halka zarar veriyorlar mı?\n\nKöylü: Şimdilik hayır. Ama herkes bir savaş çıkmasından korkuyor.\n\nRambo başını sallayarak yoluna devam eder.\n\n### Karakaya Kalesi\n\nKuzey Lordu Musa, kalesindeki büyük salonda oturmaktadır. Yanında birkaç adamı vardır.\n\nMusa: İmparatorun ne yaptığını öğrenebildiniz mi?\n\nAdamı: Başkomutan Rambo kuzeye doğru yola çıktı.\n\nMusa: Demek sonunda bizi hatırladı.\n\nAdamı: Asker göndermeli miyiz?\n\nMusa: Hayır. Rambo buraya gelmeden hiçbir şey yapmayacağız. Önce ne istediğini öğreneceğiz.\n\nMusa ayağa kalkarak kalenin penceresine yaklaşır. Dışarıda kar yağmaya başlamıştır.\n\n### Aktenak Sarayı\n\nAkşam saatlerinde Hifz, imparatorun çalışma odasına gelir. Mert haritaları incelemektedir.\n\nHifz: Efendim, Batı Krallığı'ndan bir elçi yola çıkmış. Kral Arda sizinle görüşmek istiyor.\n\nMert: Arda'nın ne istediğini tahmin etmek zor değil. Kuzeydeki durumdan faydalanmaya çalışacaktır.\n\nHifz: Yine de görüşmeyi kabul etmemizi öneririm.\n\nMert: Elbette. Bir kralın ne düşündüğünü öğrenmenin en iyi yolu onu konuşturmaktır.\n\n### Sarayın Arşivleri\n\nGece yarısına doğru Onur, sarayın eski belgelerinin bulunduğu odada araştırma yapmaktadır. Rafların arasında eski bir harita bulur. Haritada Musa'nın toprakları ve çevresindeki kaleler işaretlenmiştir.\n\nHaritanın arkasında eski bir not vardır:\n\n''Kuzey topraklarının sadakati hiçbir zaman kesin değildir.''\n\nOnur notu dikkatlice katlayıp cebine koyar.\n\n### Bölüm Sonu\n\nRambo ve askerleri günler süren yolculuğun ardından Karakaya Kalesi'ne ulaşır.\n\nKalenin kapıları açılır. Musa, Rambo'yu karşılamak için avluya çıkar.\n\nİkili uzun zamandır ilk kez karşı karşıyadır.\n\nMusa: Başkomutan Rambo. Karakaya'ya hoş geldin.\n\nRambo: Beni beklediğini tahmin ediyorum.\n\nMusa: Bu topraklarda imparatorun adamlarının gelmesi artık şaşırtıcı değil.\n\nRambo: İmparator seninle konuşmak istiyor.\n\nMusa hafifçe gülümser.\n\nMusa: Öyleyse kendisine söyle, benim de onunla konuşacaklarım var.\n\nİkili kaleye doğru yürürken bölüm sona erer.\n\nDEVAM EDECEK...",
+      "season": 1,
+      "createdDate": "15.12.2026",
+      "evaluation": {
+        "scores": {
+          "flow": 7,
+          "characters": 8,
+          "grammar": 9,
+          "original": 7
+        },
+        "feedback": "Mevcut ikinci bölümde, ilk bölümün sonunda atılan temellerin yavaş yavaş işlenmeye başlandığını görüyoruz. Bölüm akışı genel olarak dengeli ve sinematik geçişler başarılı; ancak sahneler arası süre ve mesafe algısı biraz hızlı geçilmiş hissi yaratıyor. Rambo'nun kuzey yolculuğu ve Karakaya Kalesi'ne varışı anlatı temposuna uygun ilerliyor.\n\nKarakter tutarlılığı açısından, İmparator Mert'in stratejik yaklaşımı, Rambo'nun kararlı ve net duruşu, Musa'nın ise soğukkanlı meydan okuması birinci bölümdeki profilleriyle tamamen uyumlu. Hifz'in danışman rolü ve Onur'un arşivlerdeki gizli belge/harita araştırması alt plotları beslemeye devam ediyor. Diyaloglar daha işlevsel ve doğrudan konuya yönelik tutulmuş.\n\nYazım ve dilbilgisi yönünden metin temiz, akıcı ve Türkçe kurallarına oldukça uygun. Üslup birliği ilk bölümle tutarlı bir şekilde korunmuş. Özgünlük noktasında ise klasik taht mücadeleleri ve isyan temalı fantastik kurgu klişelerine yakın durulsa da, karakterlerin motivasyonları ve Onur'un keşfettiği detaylar hikayeye gizem katıyor. Genel olarak önceki bölümle uyumlu, istikrarlı bir devam bölümü olmuş."
+      }
+    },
+    {
+      "id": "chap-1797361436379",
+      "title": "İmparatorluğun Gözleri",
+      "content": "### AGALAR: DEMİR TAHT\n\n### 3\\. Bölüm – İmparatorluğun Gözleri\n\nYıl 847 – Kış\n\nKarakaya Kalesi'nde Başkomutan Rambo ile Kuzey Kralı Musa arasındaki görüşme devam etmektedir. İki taraf da birbirine güvenmemektedir. Musa, imparatorluğun kuzeydeki hâkimiyetini sorgularken Rambo, imparatorun sabrının tükenmek üzere olduğunu hatırlatır.\n\nMusa: İmparator Mert benden ne istiyor?\n\nRambo: Eski bağlılığını sürdürmeni ve imparatorluğa karşı topladığın askerleri dağıtmanı.\n\nMusa: Peki ya ben bunu reddedersem?\n\nRambo: O zaman bir sonraki görüşmemiz bu salonda olmayabilir.\n\nMusa gülümser ancak cevap vermez. Görüşme sona ererken Rambo, Karakaya'da bir gece daha kalmayı kabul eder.\n\n### Aktenak Sarayı\n\nİmparator Mert, başkentte devlet işleriyle ilgilenmektedir. Başvezir Hifz, kuzeyden henüz kesin bir haber gelmediğini bildirir.\n\nMert: Rambo'nun dönmesini bekleyeceğiz. Musa'nın ne düşündüğünü öğrenmeden savaş başlatmayacağım.\n\nHifz: Peki Batı Krallığı? Arda'nın tarafsızlığı ileride sorun yaratabilir.\n\nMert: Arda henüz genç bir kral. Gücünü olduğundan büyük görüyor olabilir. Onunla daha sonra ilgileneceğiz.\n\n### Aktenak Limanı\n\nAynı gün şehre Yaser adında bir tüccar gelir. Uzun süredir farklı krallıklar arasında ticaret yapmaktadır. Yanında getirdiği malları limandaki depolara yerleştikten sonra şehirdeki tüccarlarla görüşmeye başlar.\n\nBir handa otururken iki tüccarın kuzeydeki gelişmeleri konuştuğunu duyar.\n\nTüccar: Musa'nın ordusu her geçen gün büyüyormuş.\n\nYaser: İnsanlar söylentileri sever. Gerçekten ne kadar güçlü olduğunu bilen var mı?\n\nTüccar: Sen kuzeyden geliyorsun. Hiç mi bir şey duymadın?\n\nYaser: Duydum. Ama duyduklarımın hepsine inanacak değilim.\n\nYaser, konuşmanın ardından Aktenak'taki işlerini tamamlamak üzere handan ayrılır.\n\n### İmparatorluk Muhafızları\n\nSarayın iç avlusunda Uğur, imparatorluk muhafızlarının eğitimini denetlemektedir. İmparator Mert'in yakın korumalarından biri olan Uğur, saray düzeninden sorumludur.\n\nBir muhafız yanına yaklaşır.\n\nMuhafız: Komutanım, kuzeyden gelen haberler askerler arasında konuşuluyor.\n\nUğur: Askerlerin görevi söylentilerle ilgilenmek değil, imparatoru korumaktır. Herkes işine dönsün.\n\nUğur, sarayın kapılarının daha sıkı korunması için emir verir.\n\n### Karakaya Kalesi\n\nGece olduğunda Rambo, Musa'nın misafiri olarak kendisine ayrılan odada dinlenmektedir. Yanına gelen bir asker, Musa'nın gece geç saatlerde kaleden ayrıldığını söyler.\n\nRambo bunun üzerine şüphelenir. Ancak herhangi bir harekette bulunmaz.\n\nMusa ise kalenin dışındaki küçük bir kulede adamlarından biriyle görüşmektedir.\n\nMusa: İmparatorun ne kadar sabırlı olduğunu göreceğiz. Şimdilik askerlerimize beklemelerini söyle.\n\nAdamı: Ya Rambo?\n\nMusa: O sadece başlangıç.\n\n### Bölüm Sonu\n\nErtesi sabah Rambo, Musa ile vedalaşarak Aktenak'a dönmek üzere yola çıkar.\n\nMusa kale kapısının üzerinde durarak uzaklaşan imparatorluk birliğini izler.\n\nAynı saatlerde Aktenak Sarayı'na, Rambo'nun dönüşünü haber veren bir ulak ulaşır.\n\nİmparator Mert, penceresinden başkenti izlerken Hifz'e döner.\n\nMert: Bakalım kuzeyden bize ne getirecekler...\n\nBölüm sonu.",
+      "season": 1,
+      "createdDate": "15.12.2026",
+      "evaluation": {
+        "scores": {
+          "flow": 8,
+          "characters": 8,
+          "grammar": 9,
+          "original": 7
+        },
+        "feedback": "3. Bölüm, önceki bölümlerin bıraktığı yerden olayları dengeli bir şekilde ilerletiyor. Rambo ve Musa arasındaki gerilimli diyalog, iki taraf arasındaki çatışmanın kaçınılmazlığını başarılı bir şekilde yansıtıyor. Karakter tutarlılığı açısından, İmparator Mert'in temkinli ve stratejik yaklaşımı ilk bölümlerdeki profiliyle tamamen uyuşuyor. Yeni eklenen karakterler (Tüccar Yaser ve Muhafız Uğur) hikayeye farklı bir perspektif katarken, başkentin genel atmosferini ve halkın/muhafızların durumunu göstermek açısından iyi birer araç olmuşlar. Akıcılık, sahne geçişlerinin hızı sayesinde korunmuş, ancak hikayenin biraz daha büyük bir kırılma noktasına veya sürprize ihtiyacı var. Yazım ve dilbilgisi standartlara uygun, üslup birliği başarıyla sürdürülüyor."
+      }
+    }
+  ],
+  "worldElements": []
 }
   ]
 };
