@@ -7,7 +7,7 @@ const AGAFLIX_AGALAR = [
     id: 'mert',
     name: 'Mustafa Mert Boşnak',
     nick: 'Kurucu · Yönetici',
-    img: 'assets/wrapped/MustafaMertBoşnak.png',
+    img: 'wrapped1/MustafaMertBoşnak.png',
     accent: '#FFD426',
     traits: [
       "AgafliX'in kurucusu ve baş editörü",
@@ -21,7 +21,7 @@ const AGAFLIX_AGALAR = [
     id: 'arda',
     name: 'Arda Akgüneş',
     nick: 'Yazılım Efendisi',
-    img: 'assets/wrapped/ArdaAkgüneş.png',
+    img: 'wrapped1/ArdaAkgüneş.png',
     accent: '#38bdf8',
     traits: [
       'AgafliX editörü',
@@ -34,7 +34,7 @@ const AGAFLIX_AGALAR = [
     id: 'abdurrahman',
     name: 'Abdurrahman Sancar',
     nick: 'John Rambo · İTÜ',
-    img: 'assets/wrapped/AbdurrahmanSancar.png',
+    img: 'wrapped2/AbdurrahmanSancar.png',
     accent: '#ef4444',
     traits: [
       'TYT fatihi',
@@ -48,7 +48,7 @@ const AGAFLIX_AGALAR = [
     id: 'ensar',
     name: 'Muhammed Ensar Yılmaz',
     nick: 'Hıfz · Matematik Fatihi',
-    img: 'assets/wrapped/MuhammedEnsarYılmaz.png',
+    img: 'wrapped1/MuhammedEnsarYılmaz.png',
     accent: '#a855f7',
     traits: [
       'Hafız',
@@ -62,7 +62,7 @@ const AGAFLIX_AGALAR = [
     id: 'onur',
     name: 'Onur Ahmet Soğuksu',
     nick: 'Uçak Adam',
-    img: 'assets/wrapped/OnurAhmetSoğuksu.png',
+    img: 'wrapped1/OnurAhmetSoğuksu.png',
     accent: '#f97316',
     traits: [
       'Okul birincisi',
@@ -74,7 +74,7 @@ const AGAFLIX_AGALAR = [
     id: 'musa',
     name: 'Ahmet Musa Ericek',
     nick: 'Muse · Devrimci',
-    img: 'assets/wrapped/AhmetMusaEricek.png',
+    img: 'wrapped1/AhmetMusaEricek.png',
     accent: '#ec4899',
     traits: [
       'Bu adam devrimci',
@@ -86,7 +86,7 @@ const AGAFLIX_AGALAR = [
     id: 'ugur',
     name: 'Uğur Aydemir',
     nick: 'Uğur Abe',
-    img: 'assets/wrapped/UğurAydemir.png',
+    img: 'wrapped2/UğurAydemir.png',
     accent: '#22c55e',
     traits: [
       'Uğur abe',
@@ -98,7 +98,7 @@ const AGAFLIX_AGALAR = [
     id: 'ridvan',
     name: 'Rıdvan Yağcı',
     nick: 'Duktur · 101 Efendi',
-    img: 'assets/wrapped/RıdvanYağcı.png',
+    img: 'wrapped1/RıdvanYağcı.png',
     accent: '#14b8a6',
     traits: [
       'Duktur',
@@ -110,7 +110,7 @@ const AGAFLIX_AGALAR = [
     id: 'yaser',
     name: 'Mustafa Yaser Öz',
     nick: 'Sessiz Adam',
-    img: 'assets/wrapped/MustafaYaserÖz.png',
+    img: 'wrapped2/MustafaYaserÖz.png',
     accent: '#94a3b8',
     traits: [
       'Sessiz adam',
