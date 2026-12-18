@@ -30,6 +30,8 @@
       <button class="nav-btn" data-page="page-calendar">Takvim</button>
       <button class="nav-btn" data-page="page-games">Oyunlar</button>
       <button class="nav-btn" data-page="page-writer">Yazar Köşesi</button>
+      <button class="nav-btn" data-page="page-agalar">Agalar</button>
+      <button class="nav-btn nav-btn-wrapped" data-page="page-wrapped">✨ 2026 Wrapped</button>
     </nav>
 
     <a href="https://youtube.com/@agaflixofficial?si=Fx8QFT3eelIj5G4z" target="_blank" rel="noopener" class="nav-yt">
@@ -77,6 +79,7 @@
           </a>
           <button class="btn btn-secondary" data-nav="page-videos">Videoları Gör</button>
           <button class="btn btn-secondary" data-nav="page-calendar">Etkinlik Takvimi</button>
+          <button class="btn btn-wrapped-hero" data-nav="page-wrapped">✨ Agalar 2026 Wrapped</button>
         </div>
       </div>
 
@@ -413,9 +416,97 @@
   </footer>
 </main>
 
+<!-- ========================================================
+     AGALAR 2026 WRAPPED SAYFASI
+     ======================================================== -->
+<main class="page" id="page-wrapped">
+  <section class="section container wrapped-section">
+    <div class="wrapped-topbar">
+      <div class="wrapped-topbar-brand">
+        <img src="assets/wrapped/agalar-2026-wrapped-logo.png" alt="Agalar 2026 Wrapped" class="wrapped-top-logo" />
+      </div>
+      <div class="wrapped-mode-switch" role="tablist" aria-label="Wrapped görünüm modu">
+        <button class="wrapped-mode-btn active" data-mode="story">🎬 Hikaye Modu</button>
+        <button class="wrapped-mode-btn" data-mode="all">📜 Tüm Özet &amp; Ödüller</button>
+      </div>
+      <div class="wrapped-top-actions">
+        <button class="btn btn-secondary btn-sm" id="wrapped-autoplay-btn">▶ Otomatik Akış</button>
+      </div>
+    </div>
+
+    <!-- Hikaye (Slayt) Modu -->
+    <div id="wrapped-story-wrap">
+      <div id="wrapped-progress" class="wrapped-progress"></div>
+      <div id="wrapped-chapter-pills" class="wrapped-chapter-pills"></div>
+
+      <div id="wrapped-story-stage" class="wrapped-story-stage"></div>
+
+      <div class="wrapped-controls">
+        <button class="btn btn-secondary" id="wrapped-prev-btn">← Önceki</button>
+        <span id="wrapped-slide-counter" class="wrapped-slide-counter">1 / 15</span>
+        <button class="btn btn-primary" id="wrapped-next-btn">Sonraki →</button>
+      </div>
+    </div>
+
+    <!-- Tüm Özet Modu -->
+    <div id="wrapped-all-wrap" class="wrapped-all-wrap hidden"></div>
+  </section>
+
+  <!-- Fotoğraf Lightbox -->
+  <div id="wrapped-lightbox" class="wrapped-lightbox" role="dialog" aria-modal="true">
+    <button id="wrapped-lightbox-close" class="wrapped-lightbox-close" aria-label="Kapat">✕</button>
+    <img id="wrapped-lightbox-img" src="" alt="" />
+    <p id="wrapped-lightbox-cap"></p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="AgafliX" class="footer-logo" />
+      <p class="footer-text">© 2026 <span>AgafliX Portal</span></p>
+    </div>
+  </footer>
+</main>
+
+<!-- ========================================================
+     AGALAR EKİBİ SAYFASI
+     ======================================================== -->
+<main class="page" id="page-agalar">
+  <section class="section container">
+    <div class="agalar-hero-card">
+      <div class="agalar-hero-left">
+        <span class="hero-pill"><span class="dot-live"></span> AGALAR OLUŞUMU</span>
+        <h1 class="section-title" style="font-size:clamp(1.7rem,3.2vw,2.35rem)">Agalar Ekibiyle Tanış</h1>
+        <p class="section-subtitle" style="max-width:620px">
+          AgafliX'i var eden, kurgudan yazılıma, senaryodan kaosa kadar her anın arkasındaki efsane kadro.
+        </p>
+      </div>
+      <div class="agalar-hero-right">
+        <img src="assets/wrapped/agalarlogo.png" alt="Agalar Logo" class="agalar-hero-logo" />
+        <div class="writer-stat-chip">
+          <strong id="agalar-member-count">9</strong>
+          <span>Üye</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="agalar-members-grid" class="agalar-members-grid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.png" alt="AgafliX" class="footer-logo" />
+      <p class="footer-text">© 2026 <span>AgafliX Portal</span></p>
+    </div>
+  </footer>
+</main>
+
 <script src="data/videos.js"></script>
 <script src="data/stories.js"></script>
+<script src="data/wrapped2026.js"></script>
+<script src="data/agalar.js"></script>
 <script src="js/writer.js"></script>
+<script src="js/wrapped.js"></script>
+<script src="js/agalar.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

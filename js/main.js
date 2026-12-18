@@ -34,6 +34,8 @@ function showPage(pageId) {
   }
   if (pageId === 'page-games') renderGames();
   if (pageId === 'page-writer' && typeof initWriterPage === 'function') initWriterPage();
+  if (pageId === 'page-agalar' && typeof initAgalarPage === 'function') initAgalarPage();
+  if (pageId === 'page-wrapped' && typeof initWrappedPage === 'function') initWrappedPage();
 }
 
 navBtns.forEach(btn => {
