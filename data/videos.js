@@ -211,6 +211,18 @@ id: "derleme-8",
       game: null,
       duration: "8dk",
       description: "Rambo tarafından yapılan film yayında."
+    },
+    {
+      id: "film-2",
+      title: "Agalar Adada Mahsur",
+      series: "Film",
+      thumbnail: "assets/adadamahsur.png",
+      youtubeUrl: "https://youtu.be/A7pkPjkKKDc?is=jioI1GIrC3T_GFOX",
+      publishDate: "2026-12-19",
+      status: "published",
+      game: null,
+      duration: "5dk",
+      description: "Arda tarafından yapılan film yayında."
     }
 ],
 
